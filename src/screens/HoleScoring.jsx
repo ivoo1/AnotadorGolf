@@ -14,8 +14,11 @@ export default function HoleScoring() {
   const [customScore, setCustomScore] = useState('');
 
   useEffect(() => {
-    setCurrentHole(currentHoleNum);
-  }, [currentHoleNum, setCurrentHole]);
+    if (state.currentHole !== currentHoleNum) {
+      setCurrentHole(currentHoleNum);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentHoleNum]);
 
   const activePlayer = state.players[currentPlayerIndex];
   
